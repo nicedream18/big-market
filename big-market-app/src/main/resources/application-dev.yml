@@ -20,7 +20,7 @@ app:
 # Spring 配置；rabbitmq
 spring:
   rabbitmq:
-    addresses: 192.168.1.108
+    addresses: 127.0.0.1
     port: 5672
     username: admin
     password: admin
@@ -34,7 +34,7 @@ spring:
       credit_adjust_success: credit_adjust_success
   elasticsearch.datasource:
     driverClassName: org.elasticsearch.xpack.sql.jdbc.EsDriver
-    url: jdbc:es://http://192.168.1.109:9200
+    url: jdbc:es://http://127.0.0.1:9200
   cloud:
     zookeeper:
       enabled: false
@@ -63,7 +63,7 @@ mini-db-router:
       list: db01,db02
       db00:
         driver-class-name: com.mysql.cj.jdbc.Driver
-        url: jdbc:mysql://127.0.0.1:3306/big_market?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai&useSSL=true
+        url: jdbc:mysql://127.0.0.1:23306/big_market?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
         username: root
         password: 123456
         type-class-name: com.zaxxer.hikari.HikariDataSource
@@ -78,7 +78,7 @@ mini-db-router:
           connection-test-query: SELECT 1
       db01:
         driver-class-name: com.mysql.cj.jdbc.Driver
-        url: jdbc:mysql://127.0.0.1:3306/big_market_01?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai&useSSL=true
+        url: jdbc:mysql://127.0.0.1:23306/big_market_01?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
         username: root
         password: 123456
         type-class-name: com.zaxxer.hikari.HikariDataSource
@@ -93,7 +93,7 @@ mini-db-router:
           connection-test-query: SELECT 1
       db02:
         driver-class-name: com.mysql.cj.jdbc.Driver
-        url: jdbc:mysql://127.0.0.1:3306/big_market_02?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai&useSSL=true
+        url: jdbc:mysql://127.0.0.1:23306/big_market_02?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
         username: root
         password: 123456
         type-class-name: com.zaxxer.hikari.HikariDataSource
@@ -115,7 +115,7 @@ mybatis:
 redis:
   sdk:
     config:
-      host: 192.168.1.108
+      host: 127.0.0.1
       port: 16379
       pool-size: 10
       min-idle-size: 5
@@ -132,11 +132,10 @@ dubbo:
     version: 1.0
   registry:
     id: nacos-registry
-    # address: N/A
+    # address: nacos://127.0.0.1:8848
     # address: #multicast://224.5.6.7:1234
     # address: zookeeper://127.0.0.1:2181
-    # address: nacos://192.168.1.108:8848
-    address: nacos://192.168.1.108:8848 # N/A nacos://192.168.1.108:8848
+    address: N/A
   protocol:
     name: dubbo
     port: -1
@@ -148,7 +147,7 @@ zookeeper:
     config:
       # 状态；true = 开启、false 关闭
       enable: false
-      connect-string: 192.168.1.108:2181
+      connect-string: 127.0.0.1:2181
       base-sleep-time-ms: 1000
       max-retries: 3
       session-timeout-ms: 18000
@@ -161,7 +160,7 @@ xxl:
     accessToken: default_token
     # 注册地址
     admin:
-      addresses: http://192.168.1.108:9090/xxl-job-admin
+      addresses: http://127.0.0.1:9090/xxl-job-admin
     # 注册执行器
     executor:
       #  执行器注册 [选填]：优先使用该配置作为注册地址，为空时使用内嵌服务 ”IP:PORT“ 作为注册地址。从而更灵活的支持容器类型执行器动态IP和动态映射端口问题。
